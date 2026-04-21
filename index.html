@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231DB954'/%3E%3Cpath d='M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z' fill='white'/%3E%3C/svg%3E"/>
+  <title>Spotify</title>
+
+  <!-- Google Fonts: Outfit (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo" id="navLogo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+        <path d="M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z" fill="white"/>
+      </svg>
+      <span>Spotify</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#"></a></li>
+      <li><a href="empresa.html" class="nav-link-accent">Información</a></li>
+      <li><a href="#procesos" class="nav-link-accent">Mapa de Procesos</a></li>
+      <li><a href="#pestel" class="nav-link-accent">Análisis PESTEL</a></li>
+      <li><a href="#stakeholders" class="nav-link-accent">Partes Interesadas</a></li>
+      <li><a href="#"></a></li>
+    </ul>
+
+    <div class="nav-actions" id="navActions">
+      <button class="btn-ghost"></button>
+      <a href="https://open.spotify.com" class="btn-primary">Iniciar sesión</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-orb orb-1"></div>
+      <div class="hero-bg-orb orb-2"></div>
+      <div class="hero-bg-orb orb-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Más de 100 millones de canciones
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span class="line-inner">Música sin</span></span>
+        <span class="line"><span class="line-inner accent">límites.</span></span>
+        <span class="line"><span class="line-inner green">Siempre.</span></span>
+      </h1>
+
+      <p class="hero-desc" id="heroDesc">
+        Escucha cualquier canción, artista o podcast que quieras. Crea listas de reproducción, descubre música nueva y disfruta sin interrupciones.
+      </p>
+
+      <div class="hero-cta" id="heroCta">
+        <a href="https://open.spotify.com" class="btn-primary">Empieza Gratis</a>
+      </div>
+
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-item">
+          <div class="stat-number" id="stat0">600<span>M+</span></div>
+          <div class="stat-label">Usuarios activos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat1">100<span>M+</span></div>
+          <div class="stat-label">Canciones</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat2">180<span>+</span></div>
+          <div class="stat-label">Países</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="badge-float badge-1">
+        <div class="badge-icon">🎧</div>
+        <div>
+          <div>Reproduciendo ahora</div>
+          <div class="badge-sub">Excavator</div>
+        </div>
+      </div>
+
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="phone-header">
+            <div class="phone-greeting">Buenos días</div>
+            <div class="eq-bars">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+
+          <div class="now-playing-card">
+            <div class="np-album">
+              <div class="np-album-vinyl">
+                <div class="np-album-vinyl-center"></div>
+              </div>
+            </div>
+            <div class="np-info">
+              <div>
+                <div class="np-title">Excavator</div>
+                <div class="np-artist">Don Toliver</div>
+              </div>
+              <div style="color:#1DB954;font-size:1.1rem;">♥</div>
+            </div>
+            <div class="np-progress-bar">
+              <div class="np-progress-fill"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.62rem;color:var(--muted);margin-bottom:6px;">
+              <span>1:24</span><span>3:31</span>
+            </div>
+            <div class="np-controls">
+              <div class="np-btn">⇄</div>
+              <div class="np-btn">⏮</div>
+              <div class="np-play">▶</div>
+              <div class="np-btn">⏭</div>
+              <div class="np-btn">↻</div>
+            </div>
+          </div>
+
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mini-card-icon" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);"></div>
+              <div class="mini-card-text">Rankings</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-icon" style="background:linear-gradient(135deg,#ea580c,#dc2626);"></div>
+              <div class="mini-card-text">Top Mixes</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-icon" style="background:linear-gradient(135deg,#0891b2,#0d9488);"></div>
+              <div class="mini-card-text">Daylist</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-icon" style="background:linear-gradient(135deg,#1DB954,#0d7a3a);"></div>
+              <div class="mini-card-text">Discover Weekly</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-float badge-2">
+        <div class="badge-icon">🎵</div>
+        <div>
+          <div>+1.2K escuchando</div>
+          <div class="badge-sub">ahora mismo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <!-- ══════════════════════════════════════
+       MAPA DE PROCESOS
+  ══════════════════════════════════════ -->
+  <section id="procesos" class="section-procesos">
+    <div class="section-bg-orb proc-orb-1"></div>
+    <div class="section-bg-orb proc-orb-2"></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse-dot 2s ease-in-out infinite;"></span>
+        Sistemas Integrados de Gestión
+      </div>
+      <h2 class="section-title">Mapa de <span class="green">Procesos</span></h2>
+      <p class="section-desc">Estructura organizacional de los procesos estratégicos, misionales y de apoyo que impulsan a Spotify.</p>
+    </div>
+
+    <!-- Flow diagram -->
+    <div class="proc-diagram">
+
+      <!-- Side labels -->
+      <div class="proc-side proc-side-left">
+        <div class="proc-side-text">PARTES INTERESADAS<br>NECESIDADES DEL USUARIO</div>
+        <div class="proc-side-arrow proc-arrow-right">→</div>
+      </div>
+
+      <div class="proc-main">
+
+        <!-- ESTRATÉGICOS -->
+        <div class="proc-layer proc-estrategico" data-proc-delay="0">
+          <div class="proc-layer-header">
+            <span class="proc-layer-icon">◆</span>
+            PROCESOS ESTRATÉGICOS
+          </div>
+          <div class="proc-nodes">
+            <div class="proc-node">
+              <div class="proc-node-icon">🏢</div>
+              <div>Dirección<br>Corporativa</div>
+            </div>
+            <div class="proc-connector">→</div>
+            <div class="proc-node">
+              <div class="proc-node-icon">🤝</div>
+              <div>Gestión de<br>Alianzas</div>
+            </div>
+            <div class="proc-connector">→</div>
+            <div class="proc-node">
+              <div class="proc-node-icon">⚖️</div>
+              <div>Gestión Legal y<br>de Derechos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Down arrow -->
+        <div class="proc-flow-arrow" data-proc-delay="1">↓</div>
+
+        <!-- MISIONALES -->
+        <div class="proc-layer proc-misional" data-proc-delay="2">
+          <div class="proc-layer-header">
+            <span class="proc-layer-icon">▶</span>
+            PROCESOS MISIONALES
+          </div>
+          <div class="proc-nodes proc-nodes-mission">
+            <div class="proc-input-arrow">→</div>
+            <div class="proc-node proc-node-mission">
+              <div class="proc-node-icon">🎵</div>
+              <div>Gestión de<br>Contenido</div>
+            </div>
+            <div class="proc-connector proc-connector-green">→</div>
+            <div class="proc-node proc-node-mission">
+              <div class="proc-node-icon">💡</div>
+              <div>Innovación de<br>Producto</div>
+            </div>
+            <div class="proc-connector proc-connector-green">→</div>
+            <div class="proc-node proc-node-mission">
+              <div class="proc-node-icon">🎯</div>
+              <div>Personalización y<br>Recomendación</div>
+            </div>
+            <div class="proc-connector proc-connector-green">→</div>
+            <div class="proc-node proc-node-mission">
+              <div class="proc-node-icon">📡</div>
+              <div>Distribución del<br>Servicio</div>
+            </div>
+            <div class="proc-output-arrow">→</div>
+          </div>
+        </div>
+
+        <!-- Bidirectional arrows -->
+        <div class="proc-bidir-row" data-proc-delay="3">
+          <div class="proc-bidir">⇅</div>
+          <div class="proc-bidir">⇅</div>
+          <div class="proc-bidir">⇅</div>
+          <div class="proc-bidir">⇅</div>
+        </div>
+
+        <!-- APOYO -->
+        <div class="proc-layer proc-apoyo" data-proc-delay="4">
+          <div class="proc-layer-header">
+            <span class="proc-layer-icon">◉</span>
+            PROCESOS DE APOYO
+          </div>
+          <div class="proc-nodes">
+            <div class="proc-node proc-node-apoyo">
+              <div class="proc-node-icon">👥</div>
+              <div>Gestión del<br>Talento Humano</div>
+            </div>
+            <div class="proc-connector">→</div>
+            <div class="proc-node proc-node-apoyo">
+              <div class="proc-node-icon">🖥️</div>
+              <div>Infraestructura<br>Tecnológica</div>
+            </div>
+            <div class="proc-connector">→</div>
+            <div class="proc-node proc-node-apoyo">
+              <div class="proc-node-icon">💰</div>
+              <div>Finanzas y<br>Contabilidad</div>
+            </div>
+            <div class="proc-connector">→</div>
+            <div class="proc-node proc-node-apoyo">
+              <div class="proc-node-icon">🛡️</div>
+              <div>Soporte y<br>Seguridad</div>
+            </div>
+          </div>
+
+          <!-- Partners row -->
+          <div class="proc-partners-row" data-proc-delay="5">
+            <div class="proc-bidir-down">
+              <span>⇅</span><span>⇅</span><span>⇅</span>
+            </div>
+            <div class="proc-partners-box">
+              <span>🔗</span> Partners y Proveedores
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="proc-side proc-side-right">
+        <div class="proc-side-arrow proc-arrow-right">→</div>
+        <div class="proc-side-text">SATISFACCIÓN<br>DEL USUARIO</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/mappro.js"></script>
+
+  <!-- ══════════════════════════════════════
+       ANÁLISIS PESTEL
+  ══════════════════════════════════════ -->
+  <section id="pestel" class="section-pestel">
+    <div class="section-bg-orb pestel-orb-1"></div>
+    <div class="section-bg-orb pestel-orb-2"></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Sistemas Integrados de Gestión
+      </div>
+      <h2 class="section-title">Análisis <span class="green">PESTEL</span></h2>
+      <p class="section-desc">Factores del entorno que impactan la operación y estrategia de Spotify a nivel global.</p>
+    </div>
+
+    <div class="pestel-grid">
+
+      <div class="pestel-card" data-delay="0">
+        <div class="pestel-letter">P</div>
+        <div class="pestel-label">Político</div>
+        <ul class="pestel-items">
+          <li>Restricciones Geopolíticas</li>
+          <li>Regulaciones de Censura</li>
+          <li>Acuerdos Comerciales Internacionales</li>
+          <li>Tensiones y Regulaciones con la Competencia</li>
+        </ul>
+      </div>
+
+      <div class="pestel-card" data-delay="1">
+        <div class="pestel-letter">E</div>
+        <div class="pestel-label">Económico</div>
+        <ul class="pestel-items">
+          <li>Ingresos de Suscripciones</li>
+          <li>Ingresos de Patrocinios</li>
+          <li>Inflación y Poder Adquisitivo</li>
+          <li>Tipo de Cambio</li>
+        </ul>
+      </div>
+
+      <div class="pestel-card" data-delay="2">
+        <div class="pestel-letter">S</div>
+        <div class="pestel-label">Social</div>
+        <ul class="pestel-items">
+          <li>Hábitos de Consumo</li>
+          <li>Apoyo a Artistas Emergentes</li>
+          <li>Consideraciones Éticas</li>
+          <li>Tendencias Sociales</li>
+        </ul>
+      </div>
+
+      <div class="pestel-card" data-delay="3">
+        <div class="pestel-letter">T</div>
+        <div class="pestel-label">Tecnológico</div>
+        <ul class="pestel-items">
+          <li>Algoritmos de Recomendación</li>
+          <li>Análisis de Datos</li>
+          <li>Ciberseguridad</li>
+          <li>Avances Tecnológicos en Dispositivos</li>
+        </ul>
+      </div>
+
+      <div class="pestel-card" data-delay="4">
+        <div class="pestel-letter">E</div>
+        <div class="pestel-label">Ecológico</div>
+        <ul class="pestel-items">
+          <li>Huella de Carbono</li>
+          <li>Consumo de Energía</li>
+          <li>Reducción de Residuos Electrónicos</li>
+          <li>Energía Renovable</li>
+        </ul>
+      </div>
+
+      <div class="pestel-card" data-delay="5">
+        <div class="pestel-letter">L</div>
+        <div class="pestel-label">Legal</div>
+        <ul class="pestel-items">
+          <li>Derechos de Propiedad Intelectual</li>
+          <li>Contrato de Licencias</li>
+          <li>Leyes de Publicidad</li>
+          <li>Leyes de Trabajo</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MATRIZ DE PARTES INTERESADAS
+  ══════════════════════════════════════ -->
+  <section id="stakeholders" class="section-stakeholders">
+    <div class="section-bg-orb stake-orb-1"></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">
+        <span class="hero-eybrow-dot" style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse-dot 2s ease-in-out infinite;"></span>
+        Sistemas Integrados de Gestión
+      </div>
+      <h2 class="section-title">Matriz de <span class="green">Partes Interesadas</span></h2>
+      <p class="section-desc">Clasificación de stakeholders según su nivel de influencia e impacto en Spotify.</p>
+    </div>
+
+    <div class="matrix-wrapper">
+      <!-- Quadrant labels -->
+      <div class="matrix-chart" id="matrixChart">
+        <div class="quadrant-label q-tl">MANTENER<br>SATISFECHOS</div>
+        <div class="quadrant-label q-tr">ADMINISTRAR<br>DE CERCA</div>
+        <div class="quadrant-label q-bl">MONITOREAR<br>(MÍNIMO ESFUERZO)</div>
+        <div class="quadrant-label q-br">MANTENER<br>INFORMADO</div>
+
+        <!-- Axes -->
+        <div class="axis-x-line"></div>
+        <div class="axis-y-line"></div>
+
+        <!-- Axis labels -->
+        <div class="axis-label axis-x-label">INFLUENCIA →</div>
+        <div class="axis-label axis-y-label">↑ IMPACTO</div>
+
+        <!-- Stakeholder dots -->
+        <!-- influencia 0-10, impacto 0-10, mapped to % positions -->
+        <!-- X% = influencia/11 * 100, Y% = (1 - impacto/11) * 100 -->
+
+        <div class="stake-dot" style="left:27%;top:18%;" data-color="#ef4444" data-name="Usuarios" data-inf="3" data-imp="9" data-desc="Alta prioridad: clientes finales con gran impacto en los ingresos"></div>
+        <div class="stake-dot" style="left:45%;top:27%;" data-color="#eab308" data-name="Artistas" data-inf="5" data-imp="8" data-desc="Creadores de contenido, base del producto de Spotify"></div>
+        <div class="stake-dot" style="left:63%;top:18%;" data-color="#7c3aed" data-name="Directivos" data-inf="7" data-imp="9" data-desc="Toman decisiones estratégicas críticas para la empresa"></div>
+        <div class="stake-dot" style="left:81%;top:9%;" data-color="#94a3b8" data-name="Accionistas" data-inf="9" data-imp="10" data-desc="Máxima influencia e impacto financiero sobre la compañía"></div>
+        <div class="stake-dot" style="left:72%;top:18%;" data-color="#22c55e" data-name="Sellos Disc." data-inf="8" data-imp="9" data-desc="Licencian el contenido musical, poder de negociación alto"></div>
+        <div class="stake-dot" style="left:63%;top:27%;" data-color="#f97316" data-name="Anunciantes" data-inf="7" data-imp="8" data-desc="Financian el modelo freemium con publicidad"></div>
+        <div class="stake-dot" style="left:72%;top:27%;" data-color="#fb923c" data-name="Gobiernos" data-inf="8" data-imp="8" data-desc="Reguladores legales y fiscales en cada mercado"></div>
+        <div class="stake-dot" style="left:54%;top:36%;" data-color="#a16207" data-name="Empleados" data-inf="6" data-imp="7" data-desc="Capital humano que desarrolla y mantiene la plataforma"></div>
+        <div class="stake-dot" style="left:63%;top:45%;" data-color="#3b82f6" data-name="Prov. Tec." data-inf="7" data-imp="6" data-desc="Infraestructura cloud y tecnológica necesaria"></div>
+        <div class="stake-dot" style="left:27%;top:63%;" data-color="#6b7280" data-name="ONGs" data-inf="3" data-imp="4" data-desc="Influencia social limitada, impacto reputacional moderado"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="stake-legend">
+        <div class="legend-title">Stakeholders</div>
+        <div class="legend-item"><span style="background:#ef4444"></span>Usuarios</div>
+        <div class="legend-item"><span style="background:#eab308"></span>Artistas</div>
+        <div class="legend-item"><span style="background:#f59e0b"></span>Anunciantes</div>
+        <div class="legend-item"><span style="background:#3b82f6"></span>Prov. Tecnológicos</div>
+        <div class="legend-item"><span style="background:#6b7280"></span>ONGs</div>
+        <div class="legend-item"><span style="background:#7c3aed"></span>Directivos</div>
+        <div class="legend-item"><span style="background:#22c55e"></span>Sellos Discográficos</div>
+        <div class="legend-item"><span style="background:#fb923c"></span>Gobiernos</div>
+        <div class="legend-item"><span style="background:#94a3b8"></span>Accionistas</div>
+        <div class="legend-item"><span style="background:#a16207"></span>Empleados</div>
+      </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="stake-tooltip" id="stakeTooltip">
+      <div class="tooltip-name"></div>
+      <div class="tooltip-scores"></div>
+      <div class="tooltip-desc"></div>
+    </div>
+  </section>
+
+  <script src="js/sections.js"></script>
+  <footer style="
+    background:#0a0a0a;
+    border-top:1px solid rgba(255,255,255,0.07);
+    padding:64px 52px 40px;
+    font-family:'Outfit',sans-serif;
+    position:relative;
+    overflow:hidden;
+  ">
+    <!-- top glow line -->
+    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:40%;height:1px;
+      background:linear-gradient(90deg,transparent,#1DB954,transparent);"></div>
+
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <!-- Top row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-bottom:52px;">
+
+        <!-- Logo + descripción -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+              <path d="M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z" fill="white"/>
+            </svg>
+            <span style="font-weight:700;font-size:1.2rem;color:#fff;letter-spacing:-.4px;">Spotify</span>
+          </div>
+          <p style="font-size:.82rem;color:#666;line-height:1.75;max-width:260px;">
+            Proyecto académico de análisis empresarial desarrollado como parte del curso de Sistemas Integrados de Gestión.
+          </p>
+        </div>
+
+        <!-- Materia y Profesor -->
+        <div>
+          <p style="font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+            color:#1DB954;margin-bottom:18px;">Información Académica</p>
+
+          <div style="margin-bottom:20px;">
+            <p style="font-size:.7rem;color:#555;font-weight:600;letter-spacing:1px;
+              text-transform:uppercase;margin-bottom:6px;">Materia</p>
+            <p style="font-size:.9rem;color:#fff;font-weight:600;">
+              Sistemas Integrados de Gestión
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size:.7rem;color:#555;font-weight:600;letter-spacing:1px;
+              text-transform:uppercase;margin-bottom:8px;">Profesor</p>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:50%;
+                background:linear-gradient(135deg,#1DB954,#0d7a3a);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.8rem;font-weight:800;color:#000;flex-shrink:0;">
+                P
+              </div>
+              <span style="font-size:.9rem;color:#fff;font-weight:600;">Rafael de la Rosa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrantes -->
+        <div>
+          <p style="font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+            color:#1DB954;margin-bottom:18px;">Integrantes del Grupo</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+
+            <!-- Repite este bloque por cada integrante -->
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                01
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Carlos Andres Beleño Florez</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                02
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Valentina Cordoba Rincon</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                03
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Luis Esteban Martinez Gutierrez</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                04
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Jonathan David Pulido Mora</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                05
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Cristian Vasquez Esquivel</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:24px;
+        display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <p style="font-size:.75rem;color:#444;">
+          © 2026 Proyecto Académico · Sistemas Integrados de Gestión
+        </p>
+        <p style="font-size:.75rem;color:#444;">
+          <span style="color:#1DB954;">SIG</span>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231DB954'/%3E%3Cpath d='M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z' fill='white'/%3E%3C/svg%3E"/>
+  <title>Spotify — Información</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <link rel="stylesheet" href="css/infostyles.css"/>
+</head>
+<body>
+
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ══════ NAV ══════ -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+        <path d="M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z" fill="white"/>
+      </svg>
+      <span>Spotify</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="empresa.html" class="nav-accent nav-active">Información</a></li>
+      <li><a href="index.html#procesos" class="nav-accent">Mapa de Procesos</a></li>
+      <li><a href="index.html#pestel" class="nav-accent">Análisis PESTEL</a></li>
+      <li><a href="index.html#stakeholders" class="nav-accent">Partes Interesadas</a></li>
+    </ul>
+    <div class="nav-acts" id="navActs">
+      <a href="https://open.spotify.com" class="btn-p">Iniciar sesión</a>
+    </div>
+  </nav>
+
+  <!-- ══════ PAGE HERO ══════ -->
+  <div class="ph">
+    <div class="ph-mesh"></div>
+    <div class="ph-grid"></div>
+    <div class="ph-grain"></div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="ph-content" id="phContent">
+      <div class="ph-pill" id="phPill">
+        <span class="ph-pill-dot"></span>
+        Sistemas Integrados de Gestión
+      </div>
+      <h1 class="ph-title" id="phTitle">
+        <span class="t-white">Información</span>
+      </h1>
+      <p class="ph-sub" id="phSub">
+        Explora la política, el alcance y los objetivos estratégicos que definen la identidad y dirección global de Spotify.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════ TABS ══════ -->
+  <div class="tab-wrap" id="tabWrap">
+    <div class="tabs">
+      <button class="tab on" data-tab="pol" onclick="go('pol')">
+        <svg data-lucide="shield-check"></svg> Política
+      </button>
+      <button class="tab" data-tab="alc" onclick="go('alc')">
+        <svg data-lucide="globe-2"></svg> Alcance
+      </button>
+      <button class="tab" data-tab="obj" onclick="go('obj')">
+        <svg data-lucide="target"></svg> Objetivos
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════ PANELS ══════ -->
+  <div class="panels-root">
+
+    <!-- ── POLÍTICA ── -->
+    <div class="panel on" id="panel-pol">
+      <section class="sec sec-pol">
+        <div class="sec-inner">
+          <div class="sec-label">
+            <svg data-lucide="shield-check"></svg> Política
+          </div>
+          <h2 class="sec-h">Política de <span class="g">Gestión</span></h2>
+          <p class="sec-p">Principios y compromisos que guían cada decisión en Spotify, asegurando calidad, transparencia y responsabilidad global.</p>
+
+          <!-- Statement card -->
+          <div class="pol-hero" id="pol-hero">
+            <div class="pol-hero-icon">
+              <svg data-lucide="file-text"></svg>
+            </div>
+            <div class="pol-hero-text">
+              <h3>Declaración de Política</h3>
+              <p>Spotify se compromete a ofrecer la mejor experiencia de audio digital del mundo, conectando artistas y oyentes a través de una plataforma accesible, segura e innovadora. Nuestra gestión se rige por los más altos estándares de calidad, sostenibilidad y ética empresarial.</p>
+              <p>Impulsamos la mejora continua en todos nuestros procesos, fomentando una cultura de innovación, respeto por los derechos de autor y responsabilidad con nuestros grupos de interés, el medioambiente y las comunidades en las que operamos.</p>
+            </div>
+          </div>
+
+          <!-- Pillars -->
+          <div class="pol-pillars">
+            <div class="pillar" id="pil1">
+              <div class="pillar-ico"><svg data-lucide="star"></svg></div>
+              <h4>Calidad del Servicio</h4>
+              <p>Garantizamos una experiencia de streaming ininterrumpida, con alta fidelidad de audio y algoritmos de recomendación personalizados que superen las expectativas de nuestros 600M+ usuarios.</p>
+            </div>
+            <div class="pillar" id="pil2">
+              <div class="pillar-ico"><svg data-lucide="lock"></svg></div>
+              <h4>Privacidad y Seguridad</h4>
+              <p>Protegemos los datos personales con los más estrictos estándares de ciberseguridad, cumpliendo con GDPR, CCPA y demás normativas internacionales de protección de datos.</p>
+            </div>
+            <div class="pillar" id="pil3">
+              <div class="pillar-ico"><svg data-lucide="scale"></svg></div>
+              <h4>Derechos y Licencias</h4>
+              <p>Mantenemos acuerdos transparentes y justos con artistas y sellos discográficos, garantizando la compensación equitativa por el uso de propiedad intelectual.</p>
+            </div>
+            <div class="pillar" id="pil4">
+              <div class="pillar-ico"><svg data-lucide="leaf"></svg></div>
+              <h4>Sostenibilidad Ambiental</h4>
+              <p>Comprometidos con la neutralidad de carbono para 2030, optimizando el consumo energético de nuestros centros de datos y priorizando fuentes de energía renovable.</p>
+            </div>
+          </div>
+
+          <!-- Commitments -->
+          <div class="pol-commits" id="pol-commits">
+            <div class="pol-commits-title">
+              <svg data-lucide="check-circle-2"></svg>
+              Compromisos Clave
+            </div>
+            <div class="commits-grid">
+              <div class="commit"><svg data-lucide="headphones"></svg>Disponibilidad del servicio 99.9% del tiempo</div>
+              <div class="commit"><svg data-lucide="coins"></svg>Pagos justos y transparentes a creadores</div>
+              <div class="commit"><svg data-lucide="shield-alert"></svg>Cero tolerancia a contenido ilegal o dañino</div>
+              <div class="commit"><svg data-lucide="sprout"></svg>Reducción del 50% en emisiones CO₂ para 2025</div>
+              <div class="commit"><svg data-lucide="users-2"></svg>Diversidad e inclusión en todos los equipos</div>
+              <div class="commit"><svg data-lucide="refresh-cw"></svg>Revisión y mejora continua de procesos</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── ALCANCE ── -->
+    <div class="panel" id="panel-alc">
+      <section class="sec sec-alc">
+        <div class="sec-inner">
+          <div class="sec-label">
+            <svg data-lucide="globe-2"></svg> Alcance
+          </div>
+          <h2 class="sec-h">Alcance <span class="g">Global</span></h2>
+          <p class="sec-p">Spotify opera en 180+ países, conectando a más de 600 millones de usuarios con artistas y creadores de todo el planeta.</p>
+
+          <!-- Regions -->
+          <div class="alc-regions" id="alc-regions">
+            <div class="alc-regions-title">
+              <svg data-lucide="map-pin"></svg>
+              Presencia por Región
+            </div>
+            <div class="regions-row">
+              <div class="region">
+                <div class="region-ico"><svg data-lucide="building-2"></svg></div>
+                <div class="region-name">América del Norte</div>
+                <div class="region-count">+120M usuarios</div>
+              </div>
+              <div class="region">
+                <div class="region-ico"><svg data-lucide="tree-palm"></svg></div>
+                <div class="region-name">América Latina</div>
+                <div class="region-count">+95M usuarios</div>
+              </div>
+              <div class="region">
+                <div class="region-ico"><svg data-lucide="landmark"></svg></div>
+                <div class="region-name">Europa</div>
+                <div class="region-count">+180M usuarios</div>
+              </div>
+              <div class="region">
+                <div class="region-ico"><svg data-lucide="sun"></svg></div>
+                <div class="region-name">Asia Pacífico</div>
+                <div class="region-count">+110M usuarios</div>
+              </div>
+              <div class="region">
+                <div class="region-ico"><svg data-lucide="flame"></svg></div>
+                <div class="region-name">África &amp; Oriente Medio</div>
+                <div class="region-count">+50M usuarios</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="alc-stats">
+            <div class="astat" id="as0">
+              <div class="astat-ico"><svg data-lucide="users"></svg></div>
+              <div class="astat-num" id="sn0">0<span>M+</span></div>
+              <div class="astat-lbl">Usuarios Activos Mensuales</div>
+            </div>
+            <div class="astat" id="as1">
+              <div class="astat-ico"><svg data-lucide="crown"></svg></div>
+              <div class="astat-num" id="sn1">0<span>M+</span></div>
+              <div class="astat-lbl">Suscriptores Premium</div>
+            </div>
+            <div class="astat" id="as2">
+              <div class="astat-ico"><svg data-lucide="music-2"></svg></div>
+              <div class="astat-num" id="sn2">0<span>M+</span></div>
+              <div class="astat-lbl">Canciones Disponibles</div>
+            </div>
+            <div class="astat" id="as3">
+              <div class="astat-ico"><svg data-lucide="globe"></svg></div>
+              <div class="astat-num" id="sn3">0<span>+</span></div>
+              <div class="astat-lbl">Países y Territorios</div>
+            </div>
+          </div>
+
+          <!-- Scope cards -->
+          <div class="alc-cards">
+            <div class="acard" id="ac0">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="music-4"></svg></div><h4>Alcance de Contenido</h4></div>
+              <p>Más de 100 millones de canciones, 5 millones de podcasts y audiolibros en todos los géneros, idiomas y culturas del mundo.</p>
+              <div class="tags"><span class="tag">Música</span><span class="tag">Podcasts</span><span class="tag">Audiolibros</span></div>
+            </div>
+            <div class="acard" id="ac1">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="monitor-smartphone"></svg></div><h4>Alcance Tecnológico</h4></div>
+              <p>Compatible con iOS, Android, Windows, macOS, Smart TVs, consolas de videojuegos, automóviles y dispositivos de hogar inteligente.</p>
+              <div class="tags"><span class="tag">Mobile</span><span class="tag">Desktop</span><span class="tag">IoT</span></div>
+            </div>
+            <div class="acard" id="ac2">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="briefcase"></svg></div><h4>Alcance Empresarial</h4></div>
+              <p>Spotify for Business, herramientas para artistas, publicidad programática y soluciones de podcast para marcas y creadores.</p>
+              <div class="tags"><span class="tag">B2C</span><span class="tag">B2B</span><span class="tag">Publicidad</span></div>
+            </div>
+            <div class="acard" id="ac3">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="handshake"></svg></div><h4>Alcance de Partners</h4></div>
+              <p>Acuerdos con los 3 grandes sellos discográficos — Universal, Sony y Warner — más miles de distribuidoras independientes y redes de podcasters.</p>
+              <div class="tags"><span class="tag">Sellos</span><span class="tag">Indie</span><span class="tag">Podcasters</span></div>
+            </div>
+            <div class="acard" id="ac4">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="bar-chart-3"></svg></div><h4>Alcance de Datos</h4></div>
+              <p>Procesamiento de billones de streams diarios, análisis en tiempo real y generación de insights para artistas y marcas con IA.</p>
+              <div class="tags"><span class="tag">Big Data</span><span class="tag">AI/ML</span><span class="tag">Analytics</span></div>
+            </div>
+            <div class="acard" id="ac5">
+              <div class="acard-head"><div class="acard-ico"><svg data-lucide="heart-handshake"></svg></div><h4>Alcance Social</h4></div>
+              <p>Programas de apoyo a artistas emergentes, iniciativas de inclusión en la industria musical e impacto en comunidades locales.</p>
+              <div class="tags"><span class="tag">Emergentes</span><span class="tag">Inclusión</span><span class="tag">Comunidad</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── OBJETIVOS ── -->
+    <div class="panel" id="panel-obj">
+      <section class="sec sec-obj">
+        <div class="sec-inner">
+          <div class="sec-label">
+            <svg data-lucide="target"></svg> Objetivos
+          </div>
+          <h2 class="sec-h">Objetivos <span class="g">Estratégicos</span></h2>
+          <p class="sec-p">Las metas que orientan la visión de Spotify para consolidarse como la plataforma de audio más importante del mundo.</p>
+
+          <!-- Vision / Mission -->
+          <div class="vm-row">
+            <div class="vm-card vm-vision" id="vm0">
+              <div class="vm-lbl"><svg data-lucide="telescope"></svg> Visión</div>
+              <h3>Ser la plataforma de audio más grande del mundo</h3>
+              <p>Dar a un millón de creadores la oportunidad de vivir de su arte y conectar a billones de fans con los creadores que aman, en cualquier momento y lugar.</p>
+            </div>
+            <div class="vm-card vm-mission" id="vm1">
+              <div class="vm-lbl"><svg data-lucide="rocket"></svg> Misión</div>
+              <h3>Desbloquear el potencial de la creatividad humana</h3>
+              <p>Brindando a los artistas la oportunidad de vivir de su arte, y a los oyentes el entretenimiento e inspiración que buscan en creadores que aman.</p>
+            </div>
+          </div>
+
+          <!-- Objectives grid -->
+          <div class="obj-divider">
+            <svg data-lucide="layout-grid"></svg>
+            Objetivos Estratégicos 2024–2026
+          </div>
+          <div class="obj-grid">
+            <div class="ocard" id="oc0">
+              <div class="ocard-num">01</div>
+              <div class="ocard-ico"><svg data-lucide="trending-up"></svg></div>
+              <h4>Crecimiento de Usuarios</h4>
+              <p>Alcanzar 1,000 millones de usuarios activos para 2026, expandiendo presencia en mercados emergentes de Asia y África.</p>
+              <span class="ocard-tag">Crecimiento</span>
+            </div>
+            <div class="ocard" id="oc1">
+              <div class="ocard-num">02</div>
+              <div class="ocard-ico"><svg data-lucide="dollar-sign"></svg></div>
+              <h4>Rentabilidad Sostenida</h4>
+              <p>Mantener márgenes operativos positivos, incrementar suscriptores Premium y diversificar fuentes de ingresos más allá del streaming.</p>
+              <span class="ocard-tag">Financiero</span>
+            </div>
+            <div class="ocard" id="oc2">
+              <div class="ocard-num">03</div>
+              <div class="ocard-ico"><svg data-lucide="cpu"></svg></div>
+              <h4>Innovación con IA</h4>
+              <p>Integrar inteligencia artificial en todos los productos: DJ, descubrimiento musical, creación de playlists y herramientas para artistas.</p>
+              <span class="ocard-tag">Tecnología</span>
+            </div>
+            <div class="ocard" id="oc3">
+              <div class="ocard-num">04</div>
+              <div class="ocard-ico"><svg data-lucide="mic-2"></svg></div>
+              <h4>Liderazgo en Podcast</h4>
+              <p>Consolidarse como plataforma #1 de podcasts mundial, expandiendo contenido exclusivo y herramientas de monetización para creadores.</p>
+              <span class="ocard-tag">Contenido</span>
+            </div>
+            <div class="ocard" id="oc4">
+              <div class="ocard-num">05</div>
+              <div class="ocard-ico"><svg data-lucide="wind"></svg></div>
+              <h4>Neutralidad de Carbono</h4>
+              <p>Alcanzar cero emisiones netas en toda la cadena de valor para 2030, con centros de datos 100% renovables.</p>
+              <span class="ocard-tag">Sostenibilidad</span>
+            </div>
+            <div class="ocard" id="oc5">
+              <div class="ocard-num">06</div>
+              <div class="ocard-ico"><svg data-lucide="palette"></svg></div>
+              <h4>Apoyo a Creadores</h4>
+              <p>Proveer herramientas y recursos para que 1 millón de artistas generen ingresos superiores a USD $100,000 anuales en la plataforma.</p>
+              <span class="ocard-tag">Artistas</span>
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="obj-divider">
+            <svg data-lucide="activity"></svg>
+            Indicadores Clave de Desempeño
+          </div>
+          <div class="kpi-wrap" id="kpi-wrap">
+            <div class="kpi-title">
+              <svg data-lucide="bar-chart-2"></svg>
+              KPIs Principales
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="users"></svg></div>
+              <span class="kpi-lbl">Usuarios Activos Mensuales</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="60"></div></div>
+              <span class="kpi-val">600M</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="credit-card"></svg></div>
+              <span class="kpi-lbl">Suscriptores Premium</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="40"></div></div>
+              <span class="kpi-val">240M</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="globe"></svg></div>
+              <span class="kpi-lbl">Cobertura de Mercados</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="85"></div></div>
+              <span class="kpi-val">180+</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="music"></svg></div>
+              <span class="kpi-lbl">Catálogo de Canciones</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="75"></div></div>
+              <span class="kpi-val">100M+</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="leaf"></svg></div>
+              <span class="kpi-lbl">Reducción Huella de Carbono</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="35"></div></div>
+              <span class="kpi-val">35%</span>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-ico"><svg data-lucide="radio"></svg></div>
+              <span class="kpi-lbl">Podcasts Disponibles</span>
+              <div class="kpi-bar-wrap"><div class="kpi-bar" data-w="50"></div></div>
+              <span class="kpi-val">5M+</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </div><!-- /panels-root -->
+
+  <script src="js/info.js"></script>
+  <footer style="
+    background:#0a0a0a;
+    border-top:1px solid rgba(255,255,255,0.07);
+    padding:64px 52px 40px;
+    font-family:'Outfit',sans-serif;
+    position:relative;
+    overflow:hidden;
+  ">
+    <!-- top glow line -->
+    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:40%;height:1px;
+      background:linear-gradient(90deg,transparent,#1DB954,transparent);"></div>
+
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <!-- Top row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-bottom:52px;">
+
+        <!-- Logo + descripción -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+              <path d="M17.25 16.04c-.2 0-.33-.07-.51-.18-1.52-.91-3.41-1.39-5.44-1.39-1.13 0-2.27.14-3.35.38-.19.05-.44.12-.57.12-.43 0-.73-.33-.73-.74 0-.46.27-.7.59-.77 1.27-.29 2.58-.46 4.07-.46 2.28 0 4.44.54 6.17 1.59.28.16.44.34.44.68 0 .43-.32.77-.67.77zm.95-2.45c-.25 0-.42-.1-.59-.2-1.74-1.04-4.35-1.69-6.99-1.69-1.39 0-2.63.19-3.64.48-.22.06-.36.13-.55.13-.51 0-.9-.4-.9-.9 0-.51.28-.82.67-.93 1.19-.35 2.54-.56 4.44-.56 2.88 0 5.74.7 7.86 1.97.3.18.5.44.5.83 0 .51-.4.87-.8.87zm1.1-2.73c-.24 0-.4-.07-.6-.18-2.05-1.22-5.07-1.88-7.92-1.88-1.57 0-3.04.2-4.38.57-.2.05-.38.12-.6.12-.61 0-1.06-.47-1.06-1.07 0-.6.34-.96.74-1.08 1.52-.44 3.2-.68 5.3-.68 3.1 0 6.35.69 8.74 2.07.35.2.57.5.57.97 0 .61-.48 1.06-1.05 1.06z" fill="white"/>
+            </svg>
+            <span style="font-weight:700;font-size:1.2rem;color:#fff;letter-spacing:-.4px;">Spotify</span>
+          </div>
+          <p style="font-size:.82rem;color:#666;line-height:1.75;max-width:260px;">
+            Proyecto académico de análisis empresarial desarrollado como parte del curso de Sistemas Integrados de Gestión.
+          </p>
+        </div>
+
+        <!-- Materia y Profesor -->
+        <div>
+          <p style="font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+            color:#1DB954;margin-bottom:18px;">Información Académica</p>
+
+          <div style="margin-bottom:20px;">
+            <p style="font-size:.7rem;color:#555;font-weight:600;letter-spacing:1px;
+              text-transform:uppercase;margin-bottom:6px;">Materia</p>
+            <p style="font-size:.9rem;color:#fff;font-weight:600;">
+              Sistemas Integrados de Gestión
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size:.7rem;color:#555;font-weight:600;letter-spacing:1px;
+              text-transform:uppercase;margin-bottom:8px;">Profesor</p>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:50%;
+                background:linear-gradient(135deg,#1DB954,#0d7a3a);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.8rem;font-weight:800;color:#000;flex-shrink:0;">
+                P
+              </div>
+              <span style="font-size:.9rem;color:#fff;font-weight:600;">Rafael de la Rosa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrantes -->
+        <div>
+          <p style="font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+            color:#1DB954;margin-bottom:18px;">Integrantes del Grupo</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+
+            <!-- Repite este bloque por cada integrante -->
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                01
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Carlos Andres Beleño Florez</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                02
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Valentina Cordoba Rincon</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                03
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Luis Esteban Martinez Gutierrez</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                04
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Jonathan David Pulido Mora</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;
+                background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);
+                display:flex;align-items:center;justify-content:center;
+                font-size:.72rem;font-weight:800;color:#1DB954;flex-shrink:0;">
+                05
+              </div>
+              <span style="font-size:.85rem;color:rgba(255,255,255,.75);">Cristian Vasquez Esquivel</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:24px;
+        display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <p style="font-size:.75rem;color:#444;">
+          © 2026 Proyecto Académico · Sistemas Integrados de Gestión
+        </p>
+        <p style="font-size:.75rem;color:#444;">
+          <span style="color:#1DB954;">SIG</span>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>
